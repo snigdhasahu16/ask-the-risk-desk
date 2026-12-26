@@ -1,0 +1,7 @@
+streamlit
+google-genai
+yfinance
+pandas
+numpy
+scipy
+plotly

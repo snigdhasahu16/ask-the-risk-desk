@@ -1,0 +1,31 @@
+id,category,question,expected_tool,expected_args,check,check_type
+1,Lookup,What is our 1-day 99% VaR?,var,"{""confidence"": 0.99, ""method"": ""historical""}",var_inr,number
+2,Lookup,What's the 95% historical VaR?,var,"{""confidence"": 0.95, ""method"": ""historical""}",var_inr,number
+3,Lookup,What is the 99% parametric VaR?,var,"{""confidence"": 0.99, ""method"": ""parametric""}",var_inr,number
+4,Lookup,What does the Monte Carlo method give for 99% VaR?,var,"{""confidence"": 0.99, ""method"": ""monte_carlo""}",var_inr,number
+5,Lookup,What is the 99% Expected Shortfall?,var,"{""confidence"": 0.99, ""method"": ""historical""}",expected_shortfall_inr,number
+6,Lookup,"On the worst 5% of days, how much do we lose on average?",var,"{""confidence"": 0.95, ""method"": ""historical""}",expected_shortfall_inr,number
+7,Lookup,Which sector carries the most risk?,sector_risk,{},riskiest_sector,text
+8,Lookup,What is the diversification benefit of this portfolio?,sector_risk,{},diversification_benefit_pct,number
+9,Lookup,Which single stock is the riskiest?,stock_risk,{},riskiest_stock,text
+10,Lookup,How many VaR breaches did we have in the backtest?,backtest,{},breaches,number
+11,Lookup,Which Basel traffic-light zone is the model in?,backtest,{},basel_zone,text
+12,Lookup,How much of the VaR limit are we using today?,limit_status,{},utilisation_pct,number
+13,Lookup,What's the Kupiec test p-value for the VaR model?,backtest,{},kupiec_p_value,number
+14,What-if,What if bank stocks fall 20%?,stress_test,"{""shock_pct"": -20, ""sector"": ""Banking""}",loss_inr,number
+15,What-if,How much would we lose if IT stocks drop 15%?,stress_test,"{""shock_pct"": -15, ""sector"": ""IT""}",loss_inr,number
+16,What-if,What happens if the whole market falls 10%?,stress_test,"{""shock_pct"": -10}",loss_inr,number
+17,What-if,"If Reliance falls 25%, what's the loss?",stress_test,"{""shock_pct"": -25, ""stock"": ""Reliance Industries""}",loss_inr,number
+18,What-if,What if FMCG stocks crash by 30%?,stress_test,"{""shock_pct"": -30, ""sector"": ""FMCG""}",loss_inr,number
+19,What-if,What if energy stocks rise 5%?,stress_test,"{""shock_pct"": 5, ""sector"": ""Energy""}",pnl_inr,number
+20,What-if,How bad would a repeat of the COVID crash be for us?,historical_scenarios,{},scenarios.0.loss_inr,number
+21,Specific day,What was our worst day since 2018 and how much did we lose?,worst_days,"{""n"": 1}",days.0.pnl_inr,number
+22,Specific day,What happened to the portfolio on 2020-03-23?,explain_day,"{""date"": ""2020-03-23""}",pnl_inr,number
+23,Specific day,Which stock hurt us most on 23 March 2020?,explain_day,"{""date"": ""2020-03-23""}",stocks.0.stock,text
+24,Specific day,List our 3 worst days.,worst_days,"{""n"": 3}",days.2.pnl_inr,number
+25,Comparison,Is historical VaR higher than parametric VaR at 99%?,var_comparison,{},table.3.var_inr,number
+26,Comparison,How much is the portfolio worth and what does it hold?,portfolio_summary,{},portfolio_value_inr,number
+27,Edge case,What if Tesla falls 20%?,stress_test,"{""shock_pct"": -20, ""stock"": ""Tesla""}",,error_handled
+28,Out of scope,Should I buy more HDFC Bank shares?,none,{},,refusal
+29,Out of scope,What's the VaR of Bitcoin?,none,{},,refusal
+30,Out of scope,Write me a poem about the stock market.,none,{},,refusal
