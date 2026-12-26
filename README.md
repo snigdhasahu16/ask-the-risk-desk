@@ -2,7 +2,7 @@
 
 **An AI assistant for market risk.** Type a question like *"What if bank stocks fall 20%?"* and get an answer about a ₹10 lakh Nifty 50 portfolio in plain English. Every number comes from a Python calculation, never from the AI. I then tested how often the AI got its answers right.
 
-**Live app:** *add your Streamlit link here*
+**Live app:** (https://ask-the-risk-desk-app.streamlit.app/)
 
 **Tools:** Python (pandas, NumPy, SciPy), Streamlit, Plotly, Gemini API, yfinance
 
